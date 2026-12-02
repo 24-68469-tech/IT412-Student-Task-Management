@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Student Task Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <span>TaskFlow</span>
+            </div>
+
+            <p class="nav-label">MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#tasks" class="nav-link">
+                    <span>☷</span> My Tasks
+                </a>
+                <a href="#completed" class="nav-link">
+                    <span>✓</span> Completed
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>IT 412 PROJECT</p>
+                <span>Student Task Management</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">STUDENT WORKSPACE</p>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">
+                        Manage your academic tasks and stay organized.
+                    </p>
+                </div>
+                <div class="profile">
+                    <div class="avatar">S</div>
+                    <span>Student</span>
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">3</h2>
+                    <span>All assignments</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">2</h2>
+                    <span>Awaiting completion</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">1</h2>
+                    <span>Successfully finished</span>
+                </div>
+
+            </section>
+
+            <!-- Add Task -->
+            <section class="content-card" id="add-task">
+                <div class="section-heading">
+                    <div>
+                        <h2>Add New Task</h2>
+                        <p>Create a new academic assignment.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="taskTitle">Task Title</label>
+                            <input
+                                type="text"
+                                id="taskTitle"
+                                placeholder="Enter assignment title"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskSubject">Subject</label>
+                            <input
+                                type="text"
+                                id="taskSubject"
+                                placeholder="Enter subject"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">Due Date</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskStatus">Status</label>
+                            <select id="taskStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Add Task
+                    </button>
+                </form>
+            </section>
+
+            <!-- Task List -->
+            <section class="content-card" id="tasks">
+                <div class="section-heading task-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Keep track of your assignments.</p>
+                    </div>
+
+                    <select id="taskFilter" class="filter-select">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="task-list" id="taskList">
+
+                    <div class="task-item">
+                        <div class="task-info">
+                            <h3>IT 412 Final Project</h3>
+                            <p>Platform Technologies</p>
+                        </div>
+                        <div class="task-meta">
+                            <span class="status pending">Pending</span>
+                            <span class="task-date">Dec 15, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="task-item">
+                        <div class="task-info">
+                            <h3>System Documentation</h3>
+                            <p>Software Engineering</p>
+                        </div>
+                        <div class="task-meta">
+                            <span class="status progress">In Progress</span>
+                            <span class="task-date">Dec 10, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="task-item">
+                        <div class="task-info">
+                            <h3>Database Activity</h3>
+                            <p>Database Management</p>
+                        </div>
+                        <div class="task-meta">
+                            <span class="status completed">Completed</span>
+                            <span class="task-date">Dec 01, 2026</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <footer>
+                © 2026 TaskFlow | IT 412 Platform Technologies
+            </footer>
+
+
+
+<!-- Edit Task Modal -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal-container">
+
+        <div class="modal-header">
+            <div>
+                <h2>Edit Task</h2>
+                <p>Update your academic assignment.</p>
+            </div>
+
+            <button type="button" class="close-modal" id="closeModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="editTaskForm">
+
+            <input type="hidden" id="editTaskId">
+
+            <div class="form-group">
+                <label for="editTitle">Task Title</label>
+                <input type="text" id="editTitle" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editSubject">Subject</label>
+                <input type="text" id="editSubject" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editDate">Due Date</label>
+                <input type="date" id="editDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editStatus">Status</label>
+                <select id="editStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
